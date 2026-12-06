@@ -30,4 +30,5 @@ def plan_to_markdown(plan: Plan) -> str:
         out.append("## Already completed")
         out.extend(f"- Unit {t.unit_number}: {t.topic}" for t in plan.completed)
         out.append("")
+        
     return "\n".join(out)
