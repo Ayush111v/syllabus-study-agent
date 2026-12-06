@@ -10,12 +10,6 @@ import streamlit as st
 
 
 
-
-
-
-
-
-
 from planner import (ParseError, PlanError, build_plan, extract_pdf_text,
                      parse_syllabus_text, plan_to_markdown)
 
