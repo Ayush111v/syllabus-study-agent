@@ -1,0 +1,21 @@
+CS301 – Database Management Systems
+Credits: 4
+
+UNIT I – Introduction to Databases (8 Hours)
+Database system applications, purpose of database systems, view of data, data models, database architecture, ER model: entities, attributes, relationships, keys, ER diagram design
+
+UNIT II – Relational Model and SQL (10 Hours)
+Relational algebra, relational calculus, SQL: DDL, DML, joins, subqueries, aggregate functions, views, triggers, stored procedures, embedded SQL
+
+UNIT III – Normalization and Schema Design (8 Hours)
+Functional dependencies, closure and canonical cover, 1NF, 2NF, 3NF, BCNF, multivalued dependencies, 4NF, lossless decomposition and dependency preservation
+
+UNIT IV – Transaction Management and Concurrency Control (10 Hours)
+Transaction concepts, ACID properties, serializability, conflict and view serializability, lock-based protocols, two-phase locking, timestamp ordering, deadlock handling, log-based recovery, checkpoints, ARIES recovery algorithm
+
+UNIT V – Storage, Indexing and Query Processing (8 Hours)
+File organization, B and B+ trees, hashing, query processing algorithms, query optimization, NoSQL overview
+
+Text Books
+1. Silberschatz, Korth, Sudarshan: Database System Concepts
+2. Elmasri, Navathe: Fundamentals of Database Systems
