@@ -2,7 +2,19 @@
 import datetime as dt
 import io
 
+
+
+
 import streamlit as st
+
+
+
+
+
+
+
+
+
 
 from planner import (ParseError, PlanError, build_plan, extract_pdf_text,
                      parse_syllabus_text, plan_to_markdown)
@@ -13,6 +25,9 @@ ss.setdefault("status", {})
 ss.setdefault("syl", None)
 ss.setdefault("plan", None)
 ss.setdefault("params", None)
+
+
+
 
 
 def read_input(upload, pasted: str) -> str:
@@ -27,6 +42,7 @@ def read_input(upload, pasted: str) -> str:
 def rebuild(start: dt.date) -> None:
     p = ss.params
     ss.plan = build_plan(ss.syl, p["exam"], p["hours"], start, p["days"], ss.status)
+
 
 
 st.title("📚 Syllabus → Weekly Study Roadmap")
@@ -56,6 +72,28 @@ if generate:
         ss.plan = None
         st.error(str(exc))
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 if recalibrate and ss.plan is not None:
     for wk in ss.plan.weeks:
         for it in wk.items:
@@ -79,6 +117,7 @@ if plan is None:
 else:
     for w in plan.warnings:
         st.warning(w)
+      
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Study weeks", plan.study_weeks)
     c2.metric("Revision weeks", plan.revision_weeks)
@@ -86,12 +125,15 @@ else:
     c4.metric("Hours available", f"{plan.available_study_hours:.0f}")
     st.download_button("Download roadmap (.md)", plan_to_markdown(plan), "roadmap.md")
 
+
+  
     for wk in plan.weeks:
         label = (f"Week {wk.number} | {wk.start:%d %b} - {wk.end:%d %b} | {wk.kind.title()} | "
                  f"{wk.hours:.1f} h")
         with st.expander(label, expanded=(wk.number == 1)):
             st.markdown(f"**Milestone:** {wk.milestone}")
             for it in wk.items:
+              
                 left, done_col, hard_col = st.columns([6, 1, 1])
                 tag = " *(continued)*" if it.continued else (" *(continues next week)*" if it.continues else "")
                 left.markdown(f"**{it.topic}**{tag}: ~{it.hours:.1f} h"
@@ -105,6 +147,7 @@ else:
                                       value=ss.status.get(it.key) == "difficult")
 
     if plan.unscheduled:
+      
         with st.expander(f"⚠️ Not covered: {len(plan.unscheduled)} topics did not fit", expanded=True):
             for it in plan.unscheduled:
                 st.markdown(f"- Unit {it.unit_number}: {it.topic} (~{it.hours:.1f} h)")
