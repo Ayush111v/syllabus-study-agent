@@ -3,6 +3,8 @@
 =======
 # Syllabus → Weekly Study Roadmap Agent
 
+ >>>>>>>>> Get live access link -- https://syllabus-study-agent-bteapdcbz2joxntf6rvzah.streamlit.app/ <<<<<<<<<<<<<
+
 Upload a university syllabus (PDF or text), give an exam date and daily study hours, and get a
 week-by-week roadmap with milestones, reading goals, free NPTEL / MIT OCW / YouTube links, and
 reserved revision weeks. Mark topics **Completed** or **Difficult** and recalibrate the remaining weeks.
